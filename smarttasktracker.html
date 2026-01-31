@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Task Tracker</title>
+<link rel="stylesheet" href="smarttasktracker.css">
+</head>
+<body>
+
+<div id="auth" class="auth">
+  <div class="auth-box">
+    <h1>Smart Task Tracker</h1>
+    <input id="authEmail" placeholder="Email">
+    <input id="authPassword" type="password" placeholder="Password">
+    <select id="authRole">
+      <option value="Employee">Employee</option>
+      <option value="Admin">Admin</option>
+    </select>
+    <button onclick="login()" class="primary">Login</button>
+    <button onclick="register()" class="ghost">Register</button>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <div class="sidebar">
+    <div class="profile">
+      <div class="avatar" id="avatar">U</div>
+      <div>
+        <div id="profileName"></div>
+        <div id="profileRole"></div>
+      </div>
+    </div>
+    <button onclick="nav('dashboard')" class="sidebar-btn">Dashboard</button>
+    <button onclick="nav('tasks')" class="sidebar-btn">Tasks</button>
+    <button onclick="nav('todo')" class="sidebar-btn">My To-Do</button>
+    <button onclick="nav('users')" class="sidebar-btn">User Directory</button>
+    <button onclick="nav('chat')" class="sidebar-btn">Chat</button>
+    <button id="adminBtn" class="sidebar-btn hidden" onclick="nav('admin')">Admin Panel</button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h2 id="pageTitle"></h2>
+      <div class="notify">
+        🔔 <span id="notifyCount">0</span>
+      </div>
+    </div>
+
+    <div id="dashboard" class="page hidden">
+      <div class="cards">
+        <div class="card gradient-blue">
+          <h3>My Tasks</h3>
+          <p id="myTaskCount">0</p>
+        </div>
+        <div class="card gradient-purple">
+          <h3>Pending Approval</h3>
+          <p id="pendingCount">0</p>
+        </div>
+        <div class="card gradient-pink">
+          <h3>All Tasks</h3>
+          <p id="allTaskCount">0</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tasks" class="page hidden">
+      <button class="primary" onclick="openTask()">+ Create Task</button>
+      <div id="taskList"></div>
+    </div>
+
+    <div id="todo" class="page hidden">
+      <input id="todoInput" placeholder="Add to-do">
+      <button class="primary" onclick="addTodo()">Add</button>
+      <ul id="todoList"></ul>
+    </div>
+
+    <div id="users" class="page hidden">
+      <ul id="userList"></ul>
+    </div>
+
+    <div id="chat" class="page hidden">
+      <div class="chat">
+        <div>
+          <div id="messages" class="messages"></div>
+          <input id="chatInput" placeholder="Message">
+          <button class="primary" onclick="send()">Send</button>
+        </div>
+        <div class="participants" id="participants"></div>
+      </div>
+    </div>
+
+    <div id="admin" class="page hidden">
+      <h3>Pending Task Approvals</h3>
+      <div id="approvalList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="taskModal" class="modal hidden">
+  <div class="modal-box">
+    <input id="taskTitle" placeholder="Task title">
+    <select id="taskAssign"></select>
+    <button class="primary" onclick="saveTask()">Save</button>
+    <button class="ghost" onclick="closeTask()">Cancel</button>
+  </div>
+</div>
+
+<script src="smarttasktracker.js"></script>
+</body>
+</html>
+
+
+
+
+
